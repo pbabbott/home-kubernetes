@@ -19,13 +19,13 @@ spec:
         - name: regcred
       containers:
         - name: home-hud
-          image: harbor.local.abbottland.io/library/home-hud:20261129-00126-00287-0376cb7 # {"$imagepolicy": "flux-system:home-hud"}
+          image: harbor.local.abbottland.io/library/home-hud:20261130-00127-00288-88d7e08 # {"$imagepolicy": "flux-system:home-hud"}
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
           env:
             - name: IMAGE_TAG
-              value: 20261129-00126-00287-0376cb7 # {"$imagepolicy": "flux-system:home-hud:tag"}
+              value: 20261130-00127-00288-88d7e08 # {"$imagepolicy": "flux-system:home-hud:tag"}
             - name: VIDEO_API_URL
               value: http://video-api.home-hud.svc.cluster.local:4002
             - name: BUDGET_API_URL
