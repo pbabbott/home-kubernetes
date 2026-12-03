@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: umami
-          image: ghcr.io/umami-software/umami:3.5.0 # {"$imagepolicy": "flux-system:umami"}
+          image: ghcr.io/umami-software/umami:3.5.1 # {"$imagepolicy": "flux-system:umami"}
           ports:
             - containerPort: 3000
           env:
