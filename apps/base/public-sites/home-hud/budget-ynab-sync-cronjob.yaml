@@ -1,0 +1,57 @@
+# Nightly YNAB sync: POST /jobs {"operation":"ynab_sync"} to budget-api. The worker then chains
+# ynab_sync -> ynab_transform -> apply_filter_selections (NOTE: apply WRITES to YNAB: categorizes/approves per filter rules).
+# This pod only queues the job; failure here means the request failed, not that the sync did (see /budget/sync in home-hud).
+# Image is third-party and pinned by hand (no ImagePolicy), like grafana/mcp-grafana. harbor-cleanup only protects
+# images on the Harbor host, and this one is not in Harbor, so it can never be deleted by it.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: budget-ynab-sync
+  namespace: home-hud
+spec:
+  schedule: "0 3 * * *"
+  timeZone: America/New_York
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 14
+  failedJobsHistoryLimit: 14
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      ttlSecondsAfterFinished: 1209600 # 14 days, backstop for the history limits
+      template:
+        metadata:
+          labels:
+            app: budget-ynab-sync
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: curl
+              image: curlimages/curl:8.11.1
+              args:
+                - --fail-with-body
+                - --silent
+                - --show-error
+                - --max-time
+                - "30"
+                - --request
+                - POST
+                - --header
+                - "Content-Type: application/json"
+                - --data
+                - '{"operation":"ynab_sync"}'
+                - http://budget-api.home-hud.svc.cluster.local:4005/jobs
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 16Mi
+                limits:
+                  memory: 32Mi
