@@ -40,3 +40,7 @@ spec:
       labels:
         nickname: marauders-map
         host_type: physical
+    - targets: ["192.168.4.65:9100"]
+      labels:
+        nickname: honeydukes
+        host_type: physical
