@@ -1,0 +1,53 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-prometheus-stack
+  namespace: flux-system
+spec:
+  values:
+    grafana:
+      admin:
+        existingSecret: grafana-admin
+        userKey: username
+        passwordKey: password
+      affinity: &workersOnly
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+    # Scrape scope (decision 2026-11-11): only the apiserver and kubelet (+ cAdvisor) are scraped. etcd, scheduler,
+    # controller-manager and kube-proxy stay disabled (base default): k3s runs all of these in ONE process with ONE shared
+    # metrics registry, so each endpoint re-served the same ~108k apiserver/etcd series (Prometheus held ~950k series and
+    # OOM-looped). Re-enable one by setting enabled: true, endpoints (node IPs) and service port (etcd 2381, cm 10257,
+    # scheduler 10259, kube-proxy 10249); the k3s args it needs are still set by home-playbooks.
+    # Setting metricRelabelings REPLACES the chart default, so each default rule is repeated first.
+    # Keep apiserver_request_duration / _sli_duration (SLO burn-rate rules).
+    kubeApiServer:
+      serviceMonitor:
+        metricRelabelings:
+          - action: drop
+            sourceLabels: [__name__, le]
+            regex: (etcd_request|apiserver_request_slo|apiserver_request_sli|apiserver_request)_duration_seconds_bucket;(0\.15|0\.2|0\.3|0\.35|0\.4|0\.45|0\.6|0\.7|0\.8|0\.9|1\.25|1\.5|1\.75|2|3|3\.5|4|4\.5|6|7|8|9|15|20|40|45|50)(\.0)?
+          - action: drop
+            sourceLabels: [__name__]
+            regex: (etcd_request_duration_seconds_bucket|apiserver_request_body_size_bytes_bucket|apiserver_watch_list_duration_seconds_bucket|apiserver_watch_cache_read_wait_seconds_bucket|apiserver_response_sizes_bucket|apiserver_watch_events_sizes_bucket|workqueue_.*_bucket)
+    kubelet:
+      serviceMonitor:
+        metricRelabelings: # /metrics only; cAdvisor and probes keep their own settings
+          - action: drop # chart default, repeated because this list replaces it
+            sourceLabels: [__name__, le]
+            regex: (csi_operations|storage_operation_duration)_seconds_bucket;(0.25|2.5|15|25|120|600)(\.0)?
+          - action: drop # the shared k3s registry: apiserver/etcd series are kept on the apiserver job only
+            sourceLabels: [__name__]
+            regex: apiserver_.*|etcd_request.*|etcd_bookmark_counts|etcd_lease_object_counts|etcd_db_total_size_in_bytes|kubernetes_feature_enabled
+          - action: drop # keeps kubelet_pleg_relist_duration_seconds_bucket (KubeletPlegDurationHigh alert)
+            sourceLabels: [__name__]
+            regex: (workqueue_|scheduler_|rest_client_|prober_|storage_operation_|csi_operations_|kubelet_runtime_operations_).*_bucket
+    prometheus:
+      prometheusSpec:
+        externalLabels:
+          cluster: prod-gen3
+        affinity: *workersOnly

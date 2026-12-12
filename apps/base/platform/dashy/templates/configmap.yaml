@@ -1,0 +1,234 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-config
+  namespace: dashy
+data:
+  conf.yml: |
+    appConfig:
+      theme: nord-frost
+      layout: auto
+      iconSize: large
+      language: en
+    pageInfo:
+      title: {{ .Values.pageTitle }}
+    sections:
+      - name: Central Admin
+        icon: fas fa-server
+        displayData:
+          sortBy: default
+          rows: 1
+          cols: 1
+          collapsed: false
+          hideForGuests: false
+        items:
+          - title: Pi Hole
+            description: Network Ad-blocking & DNS
+            icon: hl-pi-hole
+            url: {{ .Values.urls.pihole }}
+            target: newtab
+            id: 0_1234_pihole
+          - title: HA Proxy
+            description: Load Balancer (LXC)
+            icon: hl-haproxy
+            url: {{ .Values.urls.haproxy }}
+            target: newtab
+            id: 1_1234_haproxy
+          - title: Proxmox Hogwarts
+            description: Primary Virtualization Host
+            icon: hl-proxmox
+            url: {{ .Values.urls.proxmoxHogwarts }}
+            target: newtab
+            id: 2_1234_proxmoxhogwarts
+          - title: Proxmox Chimaera
+            description: Secondary Virtualization Host
+            icon: hl-proxmox
+            url: {{ .Values.urls.proxmoxChimaera }}
+            target: newtab
+            id: 3_1234_proxmoxchimaera
+          - title: Asustor
+            description: NAS Management Portal
+            icon: sh-asustor
+            url: {{ .Values.urls.asustor }}
+            target: newtab
+            id: 4_1234_asustor
+          - title: Dashy (prod)
+            description: Production Dashboard
+            icon: sh-dashy
+            url: https://dashy.local.abbottland.io
+            target: sametab
+            id: 5_1234_dashyprod
+          - title: Cloudflare
+            description: Abbottland.io DNS records
+            icon: hl-cloudflare
+            url: >-
+              https://dash.cloudflare.com/f7f4e563bdfb5e6ca826972edfc2820c/abbottland.io/dns/records
+            target: newtab
+            id: 6_1234_cloudflare
+      - name: Cluster Admin
+        icon: sh-kubernetes
+        displayData:
+          sortBy: default
+          rows: 1
+          cols: 1
+          collapsed: false
+          hideForGuests: false
+        items:
+          - title: Flux Operator
+            description: Flux Status
+            icon: hl-flux-operator
+            url: {{ .Values.urls.flux }}
+            target: newtab
+            id: 0_1259_fluxoperator
+          - title: Longhorn
+            description: Cluster Storage Management
+            icon: hl-longhorn
+            url: {{ .Values.urls.longhorn }}
+            target: newtab
+            id: 1_1259_longhorn
+          - title: Prometheus
+            description: Metrics Aggregation
+            icon: hl-prometheus
+            url: {{ .Values.urls.prometheus }}
+            target: newtab
+            id: 2_1259_prometheus
+          - title: Grafana
+            description: Metrics Visualization
+            icon: hl-grafana
+            url: {{ .Values.urls.grafana }}
+            target: newtab
+            id: 3_1259_grafana
+          - title: Harbor
+            description: Container Registry
+            icon: hl-harbor
+            url: {{ .Values.urls.harbor }}/
+            target: newtab
+            id: 4_1259_harbor
+          - title: Pod info (local)
+            description: Internal networking check
+            icon: 🦑
+            url: {{ .Values.urls.podinfoLocal }}
+            target: newtab
+            id: 5_1259_podinfolocal
+          - title: Pod Info (public)
+            description: Public networking check
+            icon: 🦑
+            url: {{ .Values.urls.podinfoPublic }}
+            target: newtab
+            id: 6_1259_podinfopublic
+      {{- if .Values.sections.mediaEnabled }}
+      - name: Media
+        icon: fas fa-film
+        items:
+          - title: qBittorrent
+            description: Torrent client, tunneled via VPN
+            icon: hl-qbittorrent
+            url: https://qbittorrent.local.abbottland.io
+            target: newtab
+            id: 0_480_qbittorrent
+          - title: Gluetun Sync
+            description: Syncs VPN port to qBittorrent
+            icon: fas fa-cog
+            url: https://gluetun-sync.local.abbottland.io/status
+            target: newtab
+            id: 1_480_gluetunsync
+          - title: Gluetun
+            description: PIA VPN control API
+            icon: fas fa-network-wired
+            url: https://gluetun.local.abbottland.io/healthz
+            target: newtab
+            id: 2_480_gluetun
+          - title: Prowlarr
+            description: Indexer aggregator for servarr
+            icon: hl-prowlarr
+            url: https://prowlarr.local.abbottland.io
+            target: newtab
+            id: 3_480_prowlarr
+          - title: Radarr
+            description: Automated movie downloads
+            icon: hl-radarr
+            url: https://radarr.local.abbottland.io
+            target: newtab
+            id: 4_480_radarr
+          - title: Sonarr
+            description: Automated TV show downloads
+            icon: hl-sonarr
+            url: https://sonarr.local.abbottland.io
+            target: newtab
+            id: 5_480_sonarr
+          - title: Plex
+            description: Movies & TV Shows
+            icon: hl-plex
+            url: https://app.plex.tv/
+            target: newtab
+            id: 6_480_plex
+      {{- end }}
+      {{- if .Values.sections.appsEnabled }}
+      - name: Internal Apps
+        icon: fas fa-cubes
+        items:
+          - title: Home HUD
+            description: Home dashboard
+            icon: hl-reactjs
+            url: https://home-hud.local.abbottland.io
+            target: newtab
+            id: 0_1265_homehud
+          - title: Homelab API
+            description: Homelab API (Swagger docs)
+            icon: hl-swagger
+            url: https://homelab-api.local.abbottland.io/docs
+            target: newtab
+            id: 1_1265_homelabapi
+          - title: Video API
+            description: Video API (Swagger docs)
+            icon: hl-swagger
+            url: https://video-api.local.abbottland.io/docs
+            target: newtab
+            id: 2_1265_videoapi
+          - title: Home Assistant
+            description: Home Automation Platform
+            icon: hl-home-assistant
+            url: https://homeassistant.abbottland.io
+            target: newtab
+            id: 3_1265_homeassistant
+          - title: OpenClaw
+            description: AI agent platform
+            icon: hl-openclaw
+            url: https://openclaw.local.abbottland.io
+            target: newtab
+            id: 4_1265_openclaw
+          - title: Coder
+            description: Cloud development workspaces
+            icon: hl-coder
+            url: https://coder.local.abbottland.io
+            target: newtab
+            id: 5_1265_coder
+      - name: Blog
+        icon: fas fa-pencil
+        items:
+          - title: Abbottland.io
+            description: Personal blog website
+            icon: hl-reactjs
+            url: https://abbottland.io
+            target: newtab
+            id: 0_388_abbottlandio
+          - title: FUI Components
+            description: Futuristic UI Component Library
+            icon: hl-npm
+            url: https://fui-components.abbottland.io
+            target: newtab
+            id: 1_388_fuicomponents
+          - title: Diagram Maker
+            description: Custom diagram making tool
+            icon: hl-reactjs
+            url: https://diagram-maker.abbottland.io
+            target: newtab
+            id: 2_388_diagrammaker
+          - title: Umami
+            description: Website analytics
+            icon: hl-umami
+            url: https://analytics-admin.local.abbottland.io
+            target: newtab
+            id: 3_388_umami
+      {{- end }}
+    pages: []

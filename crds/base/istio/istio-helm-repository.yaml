@@ -4,5 +4,8 @@ metadata:
   name: istio
   namespace: flux-system
 spec:
+  # The classic GCS chart repo (istio-release.storage.googleapis.com/charts) now returns 403.
+  # Istio publishes the same charts (same versions) as OCI artifacts.
+  type: oci
   interval: 24h
-  url: https://istio-release.storage.googleapis.com/charts
+  url: oci://gcr.io/istio-release/charts

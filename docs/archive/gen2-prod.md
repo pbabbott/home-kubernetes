@@ -1,6 +1,7 @@
 # Gen 2 prod: `prod-gen2`
 
 Tag `archive-gen2-prod` -> commit `c32de0ea63f537c4fcaa0be758e28f31e2924691` (2026-11-08, last commit where prod-gen2 was complete).
+Note: at the tag the apps directory was named `applications/` (renamed to `apps/` on main later).
 Removed paths: `clusters/prod-gen2/`, `crds/prod-gen2/`, `infra/prod-gen2/`, `applications/prod-gen2/`.
 Apps were pruned from gen2 as they moved to gen3 (2026-11-08 to 2026-11-09); at later commits the overlay is nearly empty.
 
@@ -60,7 +61,7 @@ Secrets: 1Password Connect operator (`OnePasswordItem`), with SealedSecrets only
 | umami | Self-hosted analytics (public script, internal admin) on NAS Postgres. |
 
 ## Why it was retired
-Replaced by gen3 (k3s on `hogwarts`, the new primary Proxmox host; `chimaera` was maxed out). Gen3 reuses `applications/base`, `infra/base`
+Replaced by gen3 (k3s on `hogwarts`, the new primary Proxmox host; `chimaera` was maxed out). Gen3 reuses `apps/base`, `infra/base`
 and the same layering with `prod-gen3` overlays.
 
 ## Restoring it

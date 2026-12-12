@@ -4,7 +4,7 @@
       "mcp__flux-mcp-nonprod__get_flux_instance",
       "mcp__flux-mcp-nonprod__get_kubernetes_resources",
       "Bash(xargs ls:*)",
-      "Bash(grep -A5 \"httpRoute\" /workspaces/home-kubernetes/infra/base/flux-operator/*.yaml)",
+      "Bash(grep -A5 \"httpRoute\" /workspaces/home-kubernetes/infra/base/core/flux-operator/*.yaml)",
       "Bash(ssh-keyscan:*)",
       "mcp__flux-mcp-nonprod__get_kubernetes_logs",
       "Bash(git commit:*)",
@@ -15,7 +15,7 @@
       "Bash(kubectx)",
       "Bash(kubectl get:*)",
       "Bash(kubectl --context=nonprod-gen2 get servicemonitors -A --no-headers)",
-      "Bash(grep -l \"hostname\\\\|HTTPRoute\" /workspaces/home-kubernetes/applications/non-prod-gen2/*/kustomization.yaml)",
+      "Bash(grep -l \"hostname\\\\|HTTPRoute\" /workspaces/home-kubernetes/apps/non-prod-gen2/*/kustomization.yaml)",
       "mcp__flux-mcp-prod__get_kubernetes_resources",
       "Bash(kubectl describe:*)",
       "Bash(kubectl delete:*)",
@@ -83,6 +83,12 @@
       "Bash(bash .claude/skills/radarr-grab/*.sh *)",
       "mcp__grafana-prod__get_dashboard_by_uid",
       "Bash(gh issue *)"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Commenting on and closing GitHub issues in pbabbott/home-kubernetes with `gh issue comment` / `gh issue close` is allowed when the user has asked for the issue to be updated or closed."
     ]
   },
   "enabledMcpjsonServers": [

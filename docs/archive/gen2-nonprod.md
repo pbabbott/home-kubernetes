@@ -1,6 +1,7 @@
 # Gen 2 non-prod: `non-prod-gen2`
 
 Tag `archive-gen2-nonprod` -> commit `c32de0ea63f537c4fcaa0be758e28f31e2924691`.
+Note: at the tag the apps directory was named `applications/` (renamed to `apps/` on main later).
 Removed paths: `clusters/non-prod-gen2/`, `crds/non-prod-gen2/`, `infra/non-prod-gen2/`, `applications/non-prod-gen2/`.
 Last changed 2026-07-25 (`75b6609`, ARC base alignment).
 

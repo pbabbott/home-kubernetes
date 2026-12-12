@@ -34,7 +34,7 @@ Directories at the tag:
 | Gen 2 prod | `clusters/prod-gen2/`, `crds/prod-gen2/`, `infra/prod-gen2/`, `applications/prod-gen2/` |
 | Gen 2 non-prod | `clusters/non-prod-gen2/`, `crds/non-prod-gen2/`, `infra/non-prod-gen2/`, `applications/non-prod-gen2/` |
 
-`applications/base/`, `infra/base/` and `crds/base/` were shared with gen3 and still exist on `main`; at the tag
+`apps/base/` (`applications/base/` at the tag), `infra/base/` and `crds/base/` were shared with gen3 and still exist on `main`; at the tag
 they are in their gen2-era state.
 
 > Note for Claude: when asked how gen1 or gen2 did something, read these pages first, then inspect the tag with
