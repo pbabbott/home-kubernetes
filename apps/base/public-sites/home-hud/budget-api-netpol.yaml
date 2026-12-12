@@ -32,6 +32,13 @@ spec:
               kubernetes.io/metadata.name: kube-prometheus-stack
       ports:
         - port: 4005
+    # nightly ynab_sync CronJob
+    - from:
+        - podSelector:
+            matchLabels:
+              app: budget-ynab-sync
+      ports:
+        - port: 4005
   egress:
     - to:
         - namespaceSelector:

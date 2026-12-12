@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: budget-ynab-sync
+  namespace: home-hud
+spec:
+  podSelector:
+    matchLabels:
+      app: budget-ynab-sync
+  policyTypes:
+    - Ingress
+    - Egress
+  # no ingress: nothing connects to this pod
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    - to:
+        - podSelector:
+            matchLabels:
+              app: budget-api
+      ports:
+        - port: 4005
+          protocol: TCP

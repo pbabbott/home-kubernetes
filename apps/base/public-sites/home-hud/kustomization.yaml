@@ -39,6 +39,8 @@ resources:
   - budget-api-httproute.yaml
   - budget-api-netpol.yaml
   - budget-api-servicemonitor.yaml
+  - budget-ynab-sync-cronjob.yaml
+  - budget-ynab-sync-netpol.yaml
   - budget-worker-deployment.yaml
   - budget-worker-service.yaml
   - budget-worker-netpol.yaml
