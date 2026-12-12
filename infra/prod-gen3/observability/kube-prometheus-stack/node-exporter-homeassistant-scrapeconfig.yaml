@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: node-exporter-homeassistant
+  namespace: kube-prometheus-stack
+  labels:
+    release: kube-prometheus-stack
+# node_exporter runs on HAOS as a local add-on (/local_apps/node_exporter on the HA host, see
+# home-playbooks/docs/HOSTS.md). Job name must match node-exporter.* (home-hud/homelab-api queries).
+# Only the series the home-hud hosts page needs are kept (homelab-api src/api/prometheus/node-*.ts).
+spec:
+  jobName: node-exporter-homeassistant
+  metricsPath: /metrics
+  scrapeInterval: 30s
+  staticConfigs:
+    - targets: ["192.168.4.37:9100"]
+      labels:
+        nickname: homeassistant
+        host_type: physical
+  metricRelabelings:
+    - sourceLabels: [__name__]
+      regex: node_cpu_seconds_total|node_memory_(MemTotal|MemFree|Buffers|Cached)_bytes|node_disk_(read_bytes|written_bytes|io_time_seconds)_total|node_filesystem_(size|avail)_bytes|node_hwmon_temp_celsius|node_hwmon_sensor_label
+      action: keep
