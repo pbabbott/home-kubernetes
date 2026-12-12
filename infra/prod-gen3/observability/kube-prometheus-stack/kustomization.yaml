@@ -8,6 +8,7 @@ kind: Kustomization
 resources:
   - ../../../base/observability/kube-prometheus-stack
   - grafana-admin-onepassword.yaml
+  - node-exporter-homeassistant-scrapeconfig.yaml
   - node-exporter-physical-scrapeconfig.yaml
   - windows-exporter-physical-scrapeconfig.yaml
 
