@@ -47,6 +47,8 @@ spec:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
                 runAsNonRoot: true
+                runAsUser: 100 # curl_user; runAsNonRoot can't verify a named image user
+                runAsGroup: 101
                 capabilities:
                   drop: ["ALL"]
               resources:
