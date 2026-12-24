@@ -73,9 +73,11 @@ spec:
               requests:
                 cpu: "100m"
                 memory: "512Mi"
+                ephemeral-storage: "10Gi"
               limits:
                 cpu: "1000m"
                 memory: "3Gi"
+                ephemeral-storage: "20Gi"
             volumeMounts:
               - name: work
                 mountPath: /home/runner/_work
@@ -157,7 +159,8 @@ spec:
         topologySpreadConstraints:
           - maxSkew: 1
             topologyKey: kubernetes.io/hostname
-            whenUnsatisfiable: ScheduleAnyway
+            # Hard spread: never stack runners on one node, since they share its root disk.
+            whenUnsatisfiable: DoNotSchedule
             labelSelector:
               matchLabels:
                 app.kubernetes.io/component: runner

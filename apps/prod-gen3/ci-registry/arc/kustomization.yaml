@@ -74,7 +74,11 @@ patches:
                     values: [tf-prod-k3s-worker-1, tf-prod-k3s-worker-2, tf-prod-k3s-worker-3]
       - op: replace
         path: /spec/values/maxRunners
-        value: 9
+        # 6, not 9: each dind runner writes up to ~20Gi (Docker storage) plus a work dir to the node root
+        # disk (57Gi, 26-38Gi already used). 9 runners over 3 workers drove worker-1 to 1Gi free on
+        # 2026-12-24 and failed a docker build with ENOSPC. 6 = 2 per node (hard topology spread in base).
+        # Raise it again once the worker root disks are enlarged (home-playbooks docs/CI-DISK-HEADROOM.md).
+        value: 6
       - op: replace
         path: /spec/values/template/spec/containers/0/resources/requests/memory
         value: 1Gi
