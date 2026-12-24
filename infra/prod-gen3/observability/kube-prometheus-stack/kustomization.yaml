@@ -11,6 +11,7 @@ resources:
   - node-exporter-homeassistant-scrapeconfig.yaml
   - node-exporter-physical-scrapeconfig.yaml
   - windows-exporter-physical-scrapeconfig.yaml
+  - node-disk-prometheusrule.yaml
 
 patches:
   - path: kube-prometheus-stack-helm-release-patch.yaml

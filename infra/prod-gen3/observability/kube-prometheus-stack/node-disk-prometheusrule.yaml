@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: k3s-node-disk
+  namespace: kube-prometheus-stack
+  labels:
+    release: kube-prometheus-stack
+# Alertmanager is off (see the HelmRelease), so these only show as firing in the Prometheus /alerts page
+# and Grafana. Add a receiver there before expecting a notification.
+# Origin: 2026-12-24, worker-1 hit 1Gi free on its 57Gi root disk during CI docker builds (ENOSPC).
+spec:
+  groups:
+    - name: k3s-node-disk
+      rules:
+        - alert: K3sNodeRootDiskLow
+          expr: |
+            node_filesystem_avail_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay"}
+              / node_filesystem_size_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay"} < 0.15
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.instance }} root disk under 15% free"
+            description: "CI runners (dind) write Docker storage to the node root disk; below ~10Gi free, docker builds fail with ENOSPC."
+        - alert: K3sNodeRootDiskCritical
+          expr: |
+            node_filesystem_avail_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay"} < 5 * 2^30
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.instance }} root disk under 5Gi free"
+            description: "Imminent ENOSPC: builds fail and kubelet starts evicting pods."
