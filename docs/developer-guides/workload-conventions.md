@@ -17,6 +17,17 @@ where one fits.
 - Resource files are named `<name>-<kind>.yaml`, for example `haproxy-httproute.yaml` or `arc-ns.yaml`.
 - Use `apiVersion: helm.toolkit.fluxcd.io/v2` for every `HelmRelease`. `v2beta1` and `v2beta2` were removed from the cluster.
 
+## Service probes
+
+A service's health check lives with that service, as `<service>-probe.yaml` in its own directory, not in one central
+folder. For a service that runs outside the cluster, use the directory that represents it (e.g. Postgres and Redis in
+`apps/base/host-proxies/asustor/`).
+
+- `Probe` in the service's namespace, labelled `release: kube-prometheus-stack` (Prometheus ignores it otherwise).
+- `jobName: blackbox-services` and a `service: <id>` target label matching homelab-api's service catalog.
+- Prober `blackbox-exporter.kube-prometheus-stack.svc:9115`. Check types ("modules") are defined once, in the
+  exporter's HelmRelease (`infra/base/observability/blackbox-exporter/`).
+
 ## Publicly-facing apps
 
 Any app with a Cloudflare/public HTTPRoute must have both of the following.

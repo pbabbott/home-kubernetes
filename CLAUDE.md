@@ -43,7 +43,7 @@ Every workload by name, so you can map a name in a prompt to a directory: `apps/
 - `networking/`: istio, external-dns, cert-manager, pihole
 - `secrets/`: onepassword, sealed-secrets
 - `storage/`: longhorn, nas-storage
-- `observability/`: kube-prometheus-stack
+- `observability/`: blackbox-exporter (shared prober; each service keeps its own `<service>-probe.yaml`), kube-prometheus-stack
 
 ## Working with the cluster
 

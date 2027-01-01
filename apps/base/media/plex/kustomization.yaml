@@ -5,3 +5,4 @@ resources:
   - plex-namespace.yaml
   - plex-service.yaml
   - plex-endpointslice.yaml
+  - plex-probe.yaml

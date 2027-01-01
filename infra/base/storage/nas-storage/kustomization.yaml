@@ -5,3 +5,4 @@ resources:
   - nas-storage-namespace.yaml
   - nas-storage-helmrepository.yaml
   - nas-storage-helmrelease.yaml
+  - nfs-probe.yaml

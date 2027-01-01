@@ -11,6 +11,14 @@ resources:
 
 patches:
   - target:
+      kind: Probe
+      name: harbor
+      namespace: harbor
+    patch: |-
+      - op: replace
+        path: /spec/targets/staticConfig/static/0
+        value: https://harbor.local.abbottland.io/api/v2.0/health
+  - target:
       kind: HelmRelease
       name: harbor
       namespace: flux-system
