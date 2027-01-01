@@ -52,6 +52,7 @@ resources:
   - homelab-api-service.yaml
   - homelab-api-httproute.yaml
   - homelab-api-servicemonitor.yaml
+  - homelab-api-scrapeconfig.yaml
   - home-hud-deployment.yaml
   - home-hud-service.yaml
   - home-hud-httproute.yaml
