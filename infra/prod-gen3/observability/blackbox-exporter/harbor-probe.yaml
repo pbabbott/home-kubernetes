@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: service-harbor
+  namespace: kube-prometheus-stack
+  labels:
+    release: kube-prometheus-stack # Prometheus ignores Probes without it
+spec:
+  jobName: blackbox-services
+  interval: 30s
+  scrapeTimeout: 10s
+  module: harbor_health
+  prober:
+    url: blackbox-exporter.kube-prometheus-stack.svc:9115
+  targets:
+    staticConfig:
+      static:
+        - https://harbor.local.abbottland.io/api/v2.0/health
+      labels:
+        service: harbor # matches the id in homelab-api's service catalog
+  metricRelabelings:
+    - sourceLabels: [__name__]
+      regex: probe_success|probe_duration_seconds|probe_http_status_code
+      action: keep

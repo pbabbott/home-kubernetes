@@ -11,5 +11,6 @@ resources:
   - ./storage/longhorn
   - ./networking/istio
   - ./observability/kube-prometheus-stack
+  - ./observability/blackbox-exporter
   - ./networking/pihole
   - ./networking/external-dns

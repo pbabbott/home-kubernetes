@@ -20,7 +20,7 @@ spec:
       containers:
         - name: home-hud
           image: harbor.local.abbottland.io/library/home-hud:20261227-00134-00294-7795dcd # {"$imagepolicy": "flux-system:home-hud"}
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent # tags are immutable; restarts must not need Harbor (down with the NAS)
           ports:
             - containerPort: 3000
           env:

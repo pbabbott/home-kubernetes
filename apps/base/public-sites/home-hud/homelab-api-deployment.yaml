@@ -21,7 +21,7 @@ spec:
       containers:
         - name: homelab-api
           image: harbor.local.abbottland.io/library/homelab-api:20261129-00124-00285-c0dcdbc # {"$imagepolicy": "flux-system:homelab-api"}
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent # tags are immutable; restarts must not need Harbor (down with the NAS)
           ports:
             - containerPort: 4003
           env:
@@ -30,7 +30,8 @@ spec:
             - name: PORT
               value: "4003"
             - name: PROMETHEUS_URL
-              value: https://prometheus.local.abbottland.io
+              # In-cluster, not the prometheus.local name: /services must still work while Pi-hole is down.
+              value: http://kube-prometheus-stack-prometheus.kube-prometheus-stack.svc:9090
             - name: PROMETHEUS_QUERY_WINDOW_SECONDS
               value: "300"
             - name: POSTGRES_HOST
