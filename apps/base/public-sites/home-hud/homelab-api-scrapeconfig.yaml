@@ -1,0 +1,30 @@
+# Probes for the services registered in the home-hud UI (/infra/services). The fixed services keep their own
+# Probe next to each service; this one asks homelab-api which others to check.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: homelab-api-wall-services
+  namespace: home-hud
+  labels:
+    release: kube-prometheus-stack # Prometheus ignores ScrapeConfigs without it
+spec:
+  jobName: blackbox-services # same job as the Probes: homelab-api queries them together
+  scrapeInterval: 30s
+  scrapeTimeout: 10s
+  metricsPath: /probe
+  httpSDConfigs:
+    # Each entry carries its target, a `service` label and `__param_module`. While homelab-api can't read its
+    # database it answers 503, and Prometheus keeps the previous list.
+    - url: http://homelab-api.home-hud.svc:4003/services/targets
+      refreshInterval: 30s
+  relabelings:
+    - sourceLabels: [__address__]
+      targetLabel: __param_target
+    - sourceLabels: [__param_target]
+      targetLabel: instance
+    - targetLabel: __address__
+      replacement: blackbox-exporter.kube-prometheus-stack.svc:9115
+  metricRelabelings:
+    - sourceLabels: [__name__]
+      regex: probe_success|probe_duration_seconds|probe_http_status_code
+      action: keep

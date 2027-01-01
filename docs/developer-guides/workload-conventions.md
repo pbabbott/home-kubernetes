@@ -27,6 +27,8 @@ folder. For a service that runs outside the cluster, use the directory that repr
 - `jobName: blackbox-services` and a `service: <id>` target label matching homelab-api's service catalog.
 - Prober `blackbox-exporter.kube-prometheus-stack.svc:9115`. Check types ("modules") are defined once, in the
   exporter's HelmRelease (`infra/base/observability/blackbox-exporter/`).
+- Services registered in the home-hud UI have no Probe: one `ScrapeConfig` beside homelab-api
+  (`apps/base/public-sites/home-hud/`) discovers them from `/services/targets`.
 
 ## Publicly-facing apps
 
