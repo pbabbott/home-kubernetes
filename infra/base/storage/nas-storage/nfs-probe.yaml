@@ -1,23 +1,23 @@
 apiVersion: monitoring.coreos.com/v1
 kind: Probe
 metadata:
-  name: service-pihole
-  namespace: kube-prometheus-stack
+  name: nfs
+  namespace: nas-storage
   labels:
     release: kube-prometheus-stack # Prometheus ignores Probes without it
 spec:
   jobName: blackbox-services
   interval: 30s
   scrapeTimeout: 10s
-  module: dns_internal
+  module: tcp_open
   prober:
     url: blackbox-exporter.kube-prometheus-stack.svc:9115
   targets:
     staticConfig:
       static:
-        - 192.168.4.144:53
+        - nas.local.abbottland.io:2049
       labels:
-        service: pihole # matches the id in homelab-api's service catalog
+        service: nfs # matches the id in homelab-api's service catalog
   metricRelabelings:
     - sourceLabels: [__name__]
       regex: probe_success|probe_duration_seconds|probe_http_status_code

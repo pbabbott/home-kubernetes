@@ -1,15 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# One Probe per service on the home-hud /infra/services page.
+# The shared prober only. Each service keeps its own Probe in its own directory.
 resources:
   - ../../../base/observability/blackbox-exporter
-  - postgres-probe.yaml
-  - redis-probe.yaml
-  - nfs-probe.yaml
-  - plex-probe.yaml
-  - harbor-probe.yaml
-  - pihole-probe.yaml
 
 patches:
   - path: blackbox-exporter-helm-release-patch.yaml

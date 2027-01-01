@@ -9,3 +9,4 @@ resources:
   - harbor-db-secret.yaml
   - httproute.yaml
   - harbor-registry-nas-persistentvolumeclaim.yaml
+  - harbor-probe.yaml
